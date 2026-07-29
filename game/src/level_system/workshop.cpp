@@ -500,14 +500,8 @@ void Workshop_Menu::close_menu()
 
 void Workshop_Menu::Reset()
 {
-    for (int i = 0; i < 2; i++)
-    {
-        //this->Upgrades[i] = 0;
-    }
-    for (int i = 0; i < 4; i++)
-    {
-        this->skills[i] = nullptr;
-    }
+    skills[0] = Select_Skill(reward);
+    skills[1] = Select_Skill(reward);
 }
 
 void Workshop::Init(Vector2 position,Player * player, Reward * reward)
@@ -578,4 +572,5 @@ void Workshop::Update()
 void Workshop::Reset()
 {
     shop_menu.Reset();
+    shop_menu.upgrade_system.Reset();
 }

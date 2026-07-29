@@ -178,6 +178,14 @@ void Projectile_Container::Draw()
     }
 }
 
+void Projectile_Container::Clear()
+{
+    for (int i = 0; i < MAX_PROJECTILES; i++)
+    {
+        instances[i].data.active = false;
+    }
+}
+
 void Projectile_Container::Update()
 {
     for (int i = 0; i < MAX_PROJECTILES; i++)

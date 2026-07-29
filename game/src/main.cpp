@@ -22,6 +22,88 @@ Use this as a starting point or replace it with your code.
 
 */
 
+#include "resolution.h"
+#include "GameState.h"
+#include "GameLoop.h"
+
+GameplayState GameState;
+
+GameLoop gameloop;
+
+RenderTexture2D target;
+float Scale;
+
+void GameInit()
+{
+    GameState = GameplayLoop;
+    gameloop.Init(&GameState);
+}
+
+void GameCleanup()
+{
+    UnloadRenderTexture(target);
+    gameloop.CleanUp();
+}
+
+bool GameUpdate()
+{
+    Scale = MIN((float)GetScreenWidth()/InitialWidth, (float)GetScreenHeight()/InitialHeight);
+
+    switch (GameState)
+    {
+    case GameplayLoop:
+        gameloop.Update();
+        break;
+    
+    default:
+        break;
+    }
+
+    return true;
+}
+
+void GameDraw()
+{
+    ClearBackground(BLACK);
+    switch (GameState)
+    {
+    case GameplayLoop:
+        gameloop.Draw();
+        break;
+    
+    default:
+        break;
+    }
+}
+
+int main(int argc, char const *argv[])
+{
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
+    InitWindow(InitialWidth, InitialHeight, "Spada - 00");
+    SetTargetFPS(60);
+    InitAudioDevice();
+
+    target = LoadRenderTexture(InitialWidth,InitialHeight);
+    SetTextureFilter(target.texture,TEXTURE_FILTER_POINT);
+    Scale = MIN((float)GetScreenWidth()/InitialWidth, (float)GetScreenHeight()/InitialHeight);
+
+    GameInit();
+
+    while (!WindowShouldClose())
+    {
+        if (!GameUpdate())
+        {
+            break;
+        }
+        DrawScaled(target,GameDraw);
+    }
+    GameCleanup();
+
+    return 0;
+}
+
+
+/*
 #include "raylib.h"
 #include "raymath.h"
 #include <iostream>
@@ -49,10 +131,6 @@ Use this as a starting point or replace it with your code.
 #include <vector>
 
 #define SPEED 5
-
-#include "GameState.h"
-
-GameplayState GameState;
 
 Projectile_Container bullet_container;
 Enemy_Container enemy_container;
@@ -190,3 +268,4 @@ int main()
 
     return 0;
 }
+*/

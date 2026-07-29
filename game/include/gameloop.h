@@ -50,7 +50,6 @@ Use this as a starting point or replace it with your code.
 struct GameLoop
 {
     GameplayState *gameState_ptr;
-    LANGUAGE current_lang;
     
     Projectile_Container bullet_container;
     Enemy_Container enemy_container;
@@ -66,7 +65,7 @@ struct GameLoop
     Shaky_Camera shaky_camera;
 
     void Init(GameplayState *GameState);
-    void SetLanguafe(LANGUAGE current_lang);
+    void SetLanguage(LANGUAGE current_lang);
 
     void Update();
     void Draw();

@@ -77,7 +77,16 @@ void Player_Data::Decrease_Health(int amount, bool hurt)
 
 void Player_Data::Reset()
 {
-    
+    Max_Hp = MAX_HP;
+    Current_Hp = Max_Hp;
+    Current_Sp = 0;
+    Sp_Regen = 1;
+    Speed = SPEED;
+
+    vul_state = VULNERABLE;
+    visible = true;
+    can_move = true;
+    can_shoot = true;
 }
 
 Player_References::~Player_References()

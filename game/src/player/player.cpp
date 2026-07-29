@@ -161,3 +161,17 @@ void Player::Update(){
         }
     }
 }
+
+void Player::Reset()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        if (Skills[i] != nullptr)
+        {
+            Skills[i]->reset();
+            Skills[i]->usage = AVAILABLE;
+            Skills[i] = nullptr;
+        }
+    }
+    Data.Reset();
+}

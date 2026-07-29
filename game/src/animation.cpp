@@ -240,6 +240,19 @@ void visualEffects_System::Update()
         }       
     }
 }
+
+void visualEffects_System::Clear()
+{
+    for (int i = 0; i < MAX_EFFECTS; i++)
+    {
+        Instances[i].active = false;
+        if (sprites[i] != nullptr)
+        {
+            sprites[i]->current_frame = sprites[i]->max_frames;
+            sprites[i]->Playing = false;
+        }
+    }
+}
 //----------------------------------------------------------------------------------------------------------------------------
 // Shaky Camera
 //----------------------------------------------------------------------------------------------------------------------------

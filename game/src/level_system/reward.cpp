@@ -223,3 +223,12 @@ void Reward::Init(References references)
     this->skill_container.Init(references);
     this->altfires.Init(&skill_container,references);
 }
+
+void Reward::Reset()
+{
+    for (int i = 0; i < skill_container.Availabe_Skills.size(); i++)
+    {
+        skill_container.Availabe_Skills[i]->usage = AVAILABLE;
+    }
+    
+}

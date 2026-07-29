@@ -63,7 +63,7 @@ public:
     
     void Draw();
     void Update();
-    //void Clear();
+    void Clear();
 };
 
 //A camera, that Shakes, that's it

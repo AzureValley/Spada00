@@ -49,7 +49,7 @@ struct Reward
     ~Reward();
     
     void Init(References references);
-    //void Reset();
+    void Reset();
     
     void set_Reward(int amount);
     void set_Reward(Player_Skill* Skill);

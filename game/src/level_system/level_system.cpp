@@ -54,7 +54,7 @@ void Level_System::Update()
         //these abominations below are for testing....
         if (reward.Selected_Reward != nullptr)
         {
-            references.collectible_container->add_Intances(reward.Retrieve_Reward(),(Vector2){300,220});
+            references.collectible_container->add_Intances(reward.Retrieve_Reward(),(Vector2){400,260});
         }
         current_state = PAUSE;
     case PAUSE:
@@ -132,7 +132,8 @@ void Level_System::DrawForeground()
 
 void Level_System::Reset()
 {
-
+    reward.Reset();
+    shop.Reset();
 }
 
 

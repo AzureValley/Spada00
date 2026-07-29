@@ -79,6 +79,7 @@ public:
     void add_projectile(projectile_data* data,int x_pos,int y_pos);
     void Update();
     void Draw();    
+    void Clear();
 };
 
 //Purely visual Effect

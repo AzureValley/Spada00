@@ -174,3 +174,12 @@ void Enemy_Container::Draw(){
         }
     }
 }
+
+void Enemy_Container::Clear()
+{
+    for (int i = 0; i < MAX_ENEMIES; i++)
+    {
+        this->instances[i].data.Hp = 0;
+    }
+    
+}
