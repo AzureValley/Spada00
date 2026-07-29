@@ -32,7 +32,8 @@ void GameLoop::Update()
     collision_logic->handle_collision();
     if (player_ship->Data.Current_Hp <= 0)
     {
-        *gameState_ptr = GameOver;
+        //*gameState_ptr = GameOver;
+        Reset();
     }
     
 }

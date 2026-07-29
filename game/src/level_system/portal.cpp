@@ -28,7 +28,7 @@ void Portal::Check_Collision()
             reward_type = NONE;
         }
 
-        player->ChangePosition((Vector2){300,300});
+        //player->ChangePosition((Vector2){300,300});
         
         progression->Set_Next_Pause(next_pause);
         *progression->current_state = SPAWNING_SETUP;

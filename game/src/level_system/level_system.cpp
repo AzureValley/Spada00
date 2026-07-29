@@ -44,13 +44,16 @@ Level_System::~Level_System()
 
 void Level_System::Update()
 {
-    PortalAnimation.Update();
+    //PortalAnimation.Update();
     background.Update();
     switch (current_state)
     {
     case PAUSE_SETUP: // a piece of code that i want to run just once before going to pause state
+        shop.shop_menu.ResetSkillSellers();
         Portal_A.Select_Reward();
         Portal_B.Select_Reward();
+        
+        references.enemy_container->Clear();
         //these abominations below are for testing....
         if (reward.Selected_Reward != nullptr)
         {
@@ -58,6 +61,7 @@ void Level_System::Update()
         }
         current_state = PAUSE;
     case PAUSE:
+        PortalAnimation.Update();
         Portal_A.Check_Collision();
         Portal_B.Check_Collision();
         shop.Update();
@@ -67,7 +71,8 @@ void Level_System::Update()
         {
             PlaySound(warpSound);
             references.collectible_container->Clear();
-            references.player_ship->Data.visible = false;
+            references.player_ship->ChangePosition((Vector2){-500,0});
+            //references.player_ship->Data.visible = false;
             references.player_ship->Data.can_move = false;
             references.player_ship->Data.can_shoot = false;
         }
@@ -81,7 +86,8 @@ void Level_System::Update()
             current_state = SPAWNING; 
             transitionTimer.Reset();
             background.resetSpeed();
-            references.player_ship->Data.visible = true;
+            references.player_ship->ChangePosition((Vector2){50,270});
+            //references.player_ship->Data.visible = true;
             references.player_ship->Data.can_move = true;
             references.player_ship->Data.can_shoot = true;
         }

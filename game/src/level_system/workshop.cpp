@@ -339,9 +339,15 @@ void Workshop_Menu::ResetSkillSellers()
     Player_Skill * previous_Skill = nullptr;
     for (int i = 0; i < 2; i++)
     {
-        previous_Skill = skills[i];
-        skills[i] = Select_Skill(reward);
-        previous_Skill->usage = AVAILABLE;
+        if (skills[i] == nullptr)
+        {
+            skills[i] = Select_Skill(reward);
+        }else
+        {
+            previous_Skill = skills[i];
+            skills[i] = Select_Skill(reward);
+            previous_Skill->usage = AVAILABLE;
+        }        
     }
     
 }
@@ -414,8 +420,10 @@ void Workshop_Menu::Init(Player * player,Reward * reward,int x,int y,int width,i
     text_box.SetText(descriptions.Get_text(0));
     //Upgrade System
     this->upgrade_system.Init(player);
-    this->skills[0] = Select_Skill(reward);
-    this->skills[1] = Select_Skill(reward);
+    //this->skills[0] = Select_Skill(reward);
+    //this->skills[1] = Select_Skill(reward);
+    this->skills[0] = nullptr;
+    this->skills[1] = nullptr;
 
     //Skill holders
     skill_holder[0].Set(400,290,&player->Skills[0]);
