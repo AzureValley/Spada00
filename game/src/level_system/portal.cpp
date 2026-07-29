@@ -87,7 +87,11 @@ void Portal::DrawRewardFrame(Vector2 position,Texture2D reward_frame,int x_adjus
     if (reward_type == NEW_SKILL)
     {
         DrawTexture(skill->Icon,position.x+x_adjustment,position.y+y_adjustment,WHITE);
+    }else
+    {
+        DrawText(TextFormat("%d\nCreds",money),position.x+x_adjustment+2,position.y+y_adjustment+20,20,YELLOW);
     }
+    
     
 }
 

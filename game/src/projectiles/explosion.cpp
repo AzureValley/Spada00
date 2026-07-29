@@ -123,7 +123,7 @@ void Echo_Explosion::AOE_damage(projectile_instance_data* data)
         if (enemy_container->get_instance(i)->get_status() == ACTIVE 
             && CheckCollisionCircleRec(data->getCenter(),radius,enemy_container->get_instance_data(i)->hitbox))
         {
-            enemy_container->get_instance(i)->Take_Damage(explosion_dmg);
+            enemy_container->dealDamage(i,damage);
             if (enemy_container->get_instance(i)->get_status() == DEFEATED)
             {
                 bullet_container->add_projectile(this,enemy_container->get_instance(i)->Get_Position());
