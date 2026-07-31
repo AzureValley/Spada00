@@ -10,7 +10,7 @@ void Portal::Init(Vector2 position,Player* player, Reward* reward,Progression * 
     this->progression = progression;
     this->hitbox = (Rectangle){position.x,position.y,32,64};
 
-    next_pause = 0;
+    next_pause = 3;
     reward_type = NONE;
     money = 0;
 }
@@ -30,7 +30,7 @@ void Portal::Check_Collision()
 
         //player->ChangePosition((Vector2){300,300});
         
-        progression->Set_Next_Pause(next_pause);
+        progression->Set_Next_Pause(3);
         *progression->current_state = SPAWNING_SETUP;
     }
     
@@ -70,7 +70,7 @@ void Portal::Select_Reward()
         std::cout << "--> Heyyy i just saw the same reward!"<< selected_skill->description_id << "\n";
     }
     //this->next_pause = reward->Availabe_Skills[random_number]->Cost/COST_PER_PAUSE;
-    this->next_pause = 1;
+    //this->next_pause = 1;
 }
 
 void Portal::UnSelect_Reward()
