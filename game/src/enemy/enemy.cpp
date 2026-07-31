@@ -139,7 +139,10 @@ Enemy_Container::Enemy_Container()
     }
 }
 
-Enemy_Container::~Enemy_Container(){}
+Enemy_Container::~Enemy_Container()
+{
+    UnloadSound(deathSfx);
+}
 
 enemy_instance* Enemy_Container::get_instance(int index)
 {
@@ -156,6 +159,7 @@ enemy_data* Enemy_Container::get_enemy_behaviour(int index){
 
 void Enemy_Container::setup_deathAnims()
 {
+    deathSfx = LoadSound("resources/enemy_explosion.mp3");
     smallEnemyDeath.set_spritesheet(LoadTexture("resources/EnemySprites/Small_Enemy_Death.png"),64,64,8,15,false);
     mediumEnemyDeath.set_spritesheet(LoadTexture("resources/EnemySprites/Medium_Enemy_Death.png"),128,128,13,15,false);
 }
@@ -196,6 +200,8 @@ void Enemy_Container::Enemy_Death_Effects(int enemy_id,visualEffects_System * ef
     default:
         break;
     }
+    SetSoundPitch(deathSfx,0.1f*(float)GetRandomValue(6,10));
+    PlaySound(deathSfx);
 }
 
 void Enemy_Container::dealDamage(int enemy_id,int amount,visualEffects_System * effects)

@@ -75,7 +75,8 @@ public:
 class Enemy_Container
 {
 private:
-    animated_sprite smallEnemyDeath,mediumEnemyDeath;
+    animated_sprite smallEnemyDeath,mediumEnemyDeath,largeEnemyDeath;
+    Sound deathSfx;
     enemy_instance instances[MAX_ENEMIES];
     //Whenever an Enemy dies the player should get rewarded with credits and level progression
     //i do not wanna add a direct dependency on the player class so another thing shall define how an enemy death behaves

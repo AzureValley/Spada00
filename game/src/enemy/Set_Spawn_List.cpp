@@ -26,7 +26,7 @@ void Enemy_Spawner::DeclareEnemySpawns()
     addSpawnData(data00);
 
     SpawnData data01;
-    data01.addEnemy("Rotator",(Vector2){64,50});
+    //data01.addEnemy("Rotator",(Vector2){64,50});
     data01.addEnemy("Gunner",(Vector2){0,0});
     data01.setRandomPosition((Vector2){InitialWidth+64,100},(Vector2){InitialWidth+64,InitialHeight-150});
     addSpawnData(data01);

@@ -171,7 +171,7 @@ void Player_ui::DrawPlayer_Ui(Player *player)
     DrawSpBar(player->Data.Max_Sp,player->Data.Current_Sp,(Vector2){200,502});
     DrawHpBar(player->Data.Max_Hp,player->Data.Current_Hp,(Vector2){20,502});
     
-    DrawCreds(player->Data.credits,(Vector2){400,GetScreenHeight()-32});
+    DrawCreds(player->Data.credits,(Vector2){430,576-32});
 
     int current_sp = player->Data.Current_Sp;
     DrawSkillSlot(player->Skills[0],0,current_sp,(Vector2){510,505});
