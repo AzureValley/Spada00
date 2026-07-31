@@ -11,7 +11,7 @@
 void EnemyType_List::Init(Player* player_ship,Enemy_Container* enemy_container,Projectile_Container* projectile_container,visualEffects_System * effects)
 {
     enemy_textures.push_back(LoadTexture("resources/EnemySprites/Rotator.png"));
-    addType("Rotator",new Rotator(enemy_textures.back(),32,32,2,6));
+    addType("Rotator",new Rotator(enemy_textures.back(),48,48,2,6));
 
     enemy_textures.push_back(LoadTexture("resources/EnemySprites/Gunner.png"));
     addType("Gunner",new gunner(enemy_textures.back(),128,60,5,1,projectile_container));

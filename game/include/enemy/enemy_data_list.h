@@ -36,6 +36,7 @@ public:
 class gunner : public enemy_data
 {
 private:
+    //animated_sprite spriteSheet;
     Texture2D gunner_shot_tex;
     projectile_data *gunner_shot;
     Projectile_Container * bullet_container;
@@ -47,6 +48,7 @@ public:
     ~gunner();
 
     void Update(enemy_instance_data * data);
+    //void Draw(enemy_instance_data data);
 };
 
 class dummy : public enemy_data

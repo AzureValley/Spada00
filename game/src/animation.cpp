@@ -93,6 +93,11 @@ bool animated_sprite::Active()
     }
     return false;
 }
+
+bool animated_sprite::Valid()
+{
+    return IsTextureValid(sprite_sheet);
+}
 //----------------------------------------------------------------------------------------------------------------------------
 // Sprite_Instance
 //----------------------------------------------------------------------------------------------------------------------------
@@ -107,6 +112,12 @@ void Sprite_Instance::Set(animated_sprite * Sprite)
     this->Sprite_Data = Sprite;
 }
 
+void Sprite_Instance::SetPosition(int x, int y)
+{
+    this->position.x = x;
+    this->position.y = y;
+}
+
 void Sprite_Instance::Draw()
 {
     if (this->Dynamic_position != nullptr)
@@ -119,8 +130,9 @@ void Sprite_Instance::Draw()
     {
         Sprite_Data->Draw(this->position,current_frame);
     }
-    
 }
+
+
 
 void Sprite_Instance::Update()
 {
@@ -132,7 +144,7 @@ void Sprite_Instance::Update()
             //std::cout << "\nded: " << this->Dynamic_position;
         }
         else if (!Sprite_Data->looping && (current_frame) > max_frames){active = false;} 
-        else if (Sprite_Data->looping && (current_frame) >max_frames){current_frame = 0;}        
+        else if (Sprite_Data->looping && (current_frame) > max_frames){current_frame = 0;}        
         else{current_frame++;}
     }
 }

@@ -18,7 +18,17 @@ enemy_data::~enemy_data(){}
 
 void enemy_data::Draw(enemy_instance_data data)
 {
-    DrawTexture(this->texture,data.hitbox.x,data.hitbox.y,WHITE);
+    if (spriteSheet.Valid())
+    {
+        data.sprite_instance.SetPosition(data.hitbox.x + data.hitbox.width/2,data.hitbox.y+data.hitbox.height/2);
+        data.sprite_instance.Draw();
+        //data.sprite_instance.Update();
+    }
+    else
+    {
+        DrawTexture(this->texture,data.hitbox.x,data.hitbox.y,WHITE);
+    }
+
     if (DISPLAY_HITBOXES == true)
     {
         DrawRectangleLinesEx(data.hitbox,3,RED);
@@ -59,6 +69,8 @@ void enemy_instance::set_data(enemy_data *behaviour_data){
     data.Hp = behaviour_data->Max_Hp;
     data.hitbox.width = behaviour_data->size.x;
     data.hitbox.height = behaviour_data->size.y;
+    data.sprite_instance.Set(&behaviour_data->spriteSheet);
+    data.sprite_instance.active = true;
 }
 
 void enemy_instance::set_position(Vector2 position){
@@ -99,6 +111,10 @@ void enemy_instance::Draw(){
 
 void enemy_instance::Update(){
     behaviour_data->Update(&this->data);
+    if (behaviour_data->spriteSheet.Valid())
+    {
+        data.sprite_instance.Update();   
+    }
 }
 
 //-------------------------------------------------------------------------------------------------------

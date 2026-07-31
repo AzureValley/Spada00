@@ -20,6 +20,7 @@ public:
     void Update();
     void Reset();
     bool Active();
+    bool Valid();
 
     animated_sprite();
     animated_sprite(Texture2D sprite_sheet,int width,int height,int total_frames,float fps,bool looping);
@@ -42,6 +43,7 @@ struct Sprite_Instance
 
     Sprite_Instance();
     void Set(animated_sprite * Sprite);
+    void SetPosition(int x,int y);
     void Draw();
     void Update();
 };

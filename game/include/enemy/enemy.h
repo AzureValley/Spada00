@@ -1,9 +1,11 @@
 #pragma once
 #include "raylib.h"
 #include "raymath.h"
+#include "animation.h"
 #include <functional>
 #define DISPLAY_HITBOXES false
 #define MAX_ENEMIES 25
+
 
 
 enum status
@@ -18,6 +20,7 @@ struct enemy_instance_data
 {
     int Hp;
     Rectangle hitbox;
+    Sprite_Instance sprite_instance; //in case the enemy is animated
     int ID;
 };
 //Base class: Used to hold data such as Size, Texture, Behaviour, etc.
@@ -25,6 +28,7 @@ class enemy_data
 {
 public:
     Texture2D texture;
+    animated_sprite spriteSheet;
     Vector2 size;
     int Max_Hp, speed, collision_damage, credit_reward;
     enemy_data(Texture2D texture, int hitbox_width, int hitbox_height, int hp, int speed);
