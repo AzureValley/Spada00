@@ -5,6 +5,7 @@
 gunner::gunner(Texture2D texture, int hitbox_width, int hitbox_height, int hp,int speed,Projectile_Container * bullet_container)
     : enemy_data(texture,hitbox_width,hitbox_height,hp,speed)
 {
+    this->category = MEDIUM;
     spriteSheet.set_spritesheet(LoadTexture("resources/EnemySprites/Gunner.png"),128,60,4,6,true);
     spriteSheet.Playing = true;
     gunner_shot_tex = LoadTexture("resources/EnemySprites/Gunner_Projectile.png");
@@ -31,7 +32,7 @@ void gunner::Update(enemy_instance_data * data)
     if (shot_timer[data->ID].Is_Active())
     {
         bullet_container->add_projectile(gunner_shot,
-            data->hitbox.x+(data->hitbox.width/2),
+            data->hitbox.x,
             data->hitbox.y+(data->hitbox.height/2));
         
         shot_timer[data->ID].Reset();

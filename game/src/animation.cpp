@@ -49,11 +49,11 @@ void animated_sprite::Draw(Vector2 position)
     DrawTextureRec(sprite_sheet,selected_sprite,position,WHITE);
 }
 
-void animated_sprite::Draw(Vector2 position,int selected_frame)
+void animated_sprite::Draw(Vector2 position,int selected_frame,Color color)
 {
     Rectangle aux_rec{(selected_sprite.width * selected_frame),0,selected_sprite.width,selected_sprite.height};
     position = (Vector2){position.x - (selected_sprite.width/2),position.y - (selected_sprite.height/2)};
-    DrawTextureRec(sprite_sheet,aux_rec,position,WHITE);
+    DrawTextureRec(sprite_sheet,aux_rec,position,color);
 }
 
 void animated_sprite:: Update()
@@ -123,16 +123,28 @@ void Sprite_Instance::Draw()
     if (this->Dynamic_position != nullptr)
     {
         Vector2 aux = *Dynamic_position;
-        Sprite_Data->Draw(aux,current_frame);
+        Sprite_Data->Draw(aux,current_frame,WHITE);
         //std::cout<< "\nIm here: " << Dynamic_position;
 
     }else
     {
-        Sprite_Data->Draw(this->position,current_frame);
+        Sprite_Data->Draw(this->position,current_frame,WHITE);
     }
 }
 
+void Sprite_Instance::DrawColored(Color color)
+{
+    if (this->Dynamic_position != nullptr)
+    {
+        Vector2 aux = *Dynamic_position;
+        Sprite_Data->Draw(aux,current_frame,color);
+        //std::cout<< "\nIm here: " << Dynamic_position;
 
+    }else
+    {
+        Sprite_Data->Draw(this->position,current_frame,color);
+    }
+}
 
 void Sprite_Instance::Update()
 {

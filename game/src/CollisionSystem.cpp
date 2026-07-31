@@ -7,7 +7,7 @@ CollisionLogic::CollisionLogic(Level_System* level_system)
     this->projectile_container = level_system->references.projectile_container;
     this->collectible_container = level_system->references.collectible_container;
     this->player_ship = level_system->references.player_ship;
-
+    
     auto lambda = [this](int enemy_id)
     {
         player_ship->Data.credits += enemy_container->get_instance(enemy_id)->get_behaviour_data()->credit_reward;
@@ -53,7 +53,7 @@ void CollisionLogic::projectile_collision()
                 {
                     Selected_Instance->On_Hit_Effect(level_system->references.effects);
                     //Selected_enemy->Take_Damage(Selected_Instance->behaviour_data->damage);
-                    enemy_container->dealDamage(k,Selected_Instance->behaviour_data->damage);
+                    enemy_container->dealDamage(k,Selected_Instance->behaviour_data->damage,level_system->references.effects);
                 }
                 
             }

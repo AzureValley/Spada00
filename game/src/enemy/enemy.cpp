@@ -21,12 +21,12 @@ void enemy_data::Draw(enemy_instance_data data)
     if (spriteSheet.Valid())
     {
         data.sprite_instance.SetPosition(data.hitbox.x + data.hitbox.width/2,data.hitbox.y+data.hitbox.height/2);
-        data.sprite_instance.Draw();
+        data.sprite_instance.DrawColored(data.color);
         //data.sprite_instance.Update();
     }
     else
     {
-        DrawTexture(this->texture,data.hitbox.x,data.hitbox.y,WHITE);
+        DrawTexture(this->texture,data.hitbox.x,data.hitbox.y,data.color);
     }
 
     if (DISPLAY_HITBOXES == true)
@@ -47,6 +47,8 @@ enemy_instance::enemy_instance(){
     this->data.ID = 0;
     this->data.hitbox = (Rectangle){0,0,0,0};
     this->behaviour_data = nullptr;
+    this->data.color = WHITE;
+    this->data.DamageFlashFrames = 0;
 }
 
 enemy_instance::~enemy_instance(){}
@@ -80,6 +82,8 @@ void enemy_instance::set_position(Vector2 position){
 
 void enemy_instance::Take_Damage(int amount){
     this->behaviour_data->Take_Damage(&this->data,amount);
+    this->data.color = RED;
+    this->data.DamageFlashFrames = DAMAGE_FLASH_FRAMES;
 }
 
 void enemy_instance::Remove()
@@ -115,6 +119,13 @@ void enemy_instance::Update(){
     {
         data.sprite_instance.Update();   
     }
+    if (data.DamageFlashFrames < 0)
+    {
+        data.color = WHITE;
+    }else
+    {
+        data.DamageFlashFrames--;
+    }  
 }
 
 //-------------------------------------------------------------------------------------------------------
@@ -143,6 +154,12 @@ enemy_data* Enemy_Container::get_enemy_behaviour(int index){
     return this->instances[index].get_behaviour_data();
 }
 
+void Enemy_Container::setup_deathAnims()
+{
+    smallEnemyDeath.set_spritesheet(LoadTexture("resources/EnemySprites/Small_Enemy_Death.png"),64,64,8,15,false);
+    mediumEnemyDeath.set_spritesheet(LoadTexture("resources/EnemySprites/Medium_Enemy_Death.png"),128,128,13,15,false);
+}
+
 int Enemy_Container::add_instance(enemy_data *data, int x_pos, int y_pos)
 {
     for (int i = 0; i < MAX_ENEMIES; i++)
@@ -162,12 +179,32 @@ void Enemy_Container::set_DeathCallback(std::function<void (int)> callBack_func)
     this->enemyDeath_Callback = callBack_func;
 }
 
-void Enemy_Container::dealDamage(int enemy_id,int amount)
+void Enemy_Container::Enemy_Death_Effects(int enemy_id,visualEffects_System * effects)
+{
+    enemy_instance * selectedEnemy = get_instance(enemy_id);
+    switch (selectedEnemy->get_behaviour_data()->category)
+    {
+    case SMALL:
+        effects->add(&smallEnemyDeath,selectedEnemy->Get_Position());
+        break;
+    case MEDIUM:
+        effects->add(&mediumEnemyDeath,selectedEnemy->Get_Position());
+        break;
+    case LARGE:
+        
+        break;
+    default:
+        break;
+    }
+}
+
+void Enemy_Container::dealDamage(int enemy_id,int amount,visualEffects_System * effects)
 {
     this->get_instance(enemy_id)->Take_Damage(amount);
     if (get_instance(enemy_id)->get_status() == DEFEATED)
     {
         enemyDeath_Callback(enemy_id);
+        Enemy_Death_Effects(enemy_id,effects);
     }
 }
 

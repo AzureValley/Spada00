@@ -4,6 +4,7 @@
 Rotator::Rotator(Texture2D texture, int hitbox_width, int hitbox_height, int hp, int speed)
  : enemy_data(texture,hitbox_width,hitbox_height,hp,speed)
 {
+    this->category = SMALL;
     this->collision_damage = 5;
     this->credit_reward = 2;
 }
@@ -18,7 +19,7 @@ void Rotator::Draw(enemy_instance_data data)
         (Rectangle){data.hitbox.width/2 + data.hitbox.x,data.hitbox.height/2 + data.hitbox.y,data.hitbox.width,data.hitbox.height},
         (Vector2){data.hitbox.width/2,data.hitbox.height/2},
         -(GetTime() * 180),
-        WHITE
+        data.color
     );
     if (DISPLAY_HITBOXES)
     {

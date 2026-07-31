@@ -16,7 +16,7 @@ public:
 
     void Draw(); // on it's own postion, like a barrier, we want it to change position an follow the player
     void Draw(Vector2 position); // on a fixated position
-    void Draw(Vector2 position,int selected_frame); // on a Specific Frame
+    void Draw(Vector2 position,int selected_frame,Color color); // on a Specific Frame
     void Update();
     void Reset();
     bool Active();
@@ -45,6 +45,7 @@ struct Sprite_Instance
     void Set(animated_sprite * Sprite);
     void SetPosition(int x,int y);
     void Draw();
+    void DrawColored(Color color);
     void Update();
 };
 

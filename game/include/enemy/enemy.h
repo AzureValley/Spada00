@@ -4,9 +4,8 @@
 #include "animation.h"
 #include <functional>
 #define DISPLAY_HITBOXES false
+#define DAMAGE_FLASH_FRAMES 3
 #define MAX_ENEMIES 25
-
-
 
 enum status
 {
@@ -15,18 +14,29 @@ enum status
     OUT_OF_BOUNDS
 };
 
+//this is mainly to decide which death animation to play
+//but could be usefull later
+enum Category{
+    SMALL,
+    MEDIUM,
+    LARGE,
+    NoCategory
+};
+
 //Struct to hold data unique to each Instance
 struct enemy_instance_data
 {
-    int Hp;
+    int Hp,DamageFlashFrames;
     Rectangle hitbox;
     Sprite_Instance sprite_instance; //in case the enemy is animated
+    Color color; //White Default, used to make ships flash red when hit
     int ID;
 };
 //Base class: Used to hold data such as Size, Texture, Behaviour, etc.
 class enemy_data
 {
 public:
+    Category category;
     Texture2D texture;
     animated_sprite spriteSheet;
     Vector2 size;
@@ -65,6 +75,7 @@ public:
 class Enemy_Container
 {
 private:
+    animated_sprite smallEnemyDeath,mediumEnemyDeath;
     enemy_instance instances[MAX_ENEMIES];
     //Whenever an Enemy dies the player should get rewarded with credits and level progression
     //i do not wanna add a direct dependency on the player class so another thing shall define how an enemy death behaves
@@ -76,10 +87,13 @@ public:
     enemy_instance* get_instance(int index);
     enemy_instance_data* get_instance_data(int index);
     enemy_data* get_enemy_behaviour(int index);
+
+    void setup_deathAnims();
     int add_instance(enemy_data *data, int x_pos, int y_pos); //return the index which this enemy was spawned in
     void set_DeathCallback(std::function<void (int)> callBack_func);
 
-    void dealDamage(int enemy_id,int amount);
+    void Enemy_Death_Effects(int enemy_id,visualEffects_System * effects); //Play fancy vfx when an Enemy perishes
+    void dealDamage(int enemy_id,int amount,visualEffects_System * effects);
     void Update();
     void Draw();
     void Clear();

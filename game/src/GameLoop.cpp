@@ -4,6 +4,7 @@ void GameLoop::Init(GameplayState *GameState)
 {
     this->gameState_ptr = GameState;
 
+    enemy_container.setup_deathAnims();
     player_ship = new Player((Vector2){50,250},&bullet_container,&effects,&shaky_camera);
     ui = new Player_ui();
     level_system = new Level_System(player_ship,&enemy_container,&bullet_container,&effects,&collectible_container);

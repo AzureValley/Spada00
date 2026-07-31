@@ -52,8 +52,8 @@ struct GameLoop
     GameplayState *gameState_ptr;
     
     Projectile_Container bullet_container;
-    Enemy_Container enemy_container;
     visualEffects_System effects;
+    Enemy_Container enemy_container;
     Collectible_Container collectible_container;
 
     Player * player_ship;
