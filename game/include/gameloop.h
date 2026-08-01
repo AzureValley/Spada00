@@ -56,6 +56,8 @@ struct GameLoop
     Enemy_Container enemy_container;
     Collectible_Container collectible_container;
 
+    unique_ptr<Player_Skill> starter_skill;
+
     Player * player_ship;
     Player_ui * ui;
     Level_System *level_system;

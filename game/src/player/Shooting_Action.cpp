@@ -44,7 +44,7 @@ bool Basic_Shooting::shoot(Projectile_Container * bullet_container,Vector2 posit
 
         }
         SetSoundPitch(this->sound_effect,randomFloat(0.8,1.2));
-        printf("%f",randomFloat(0.8,1.2));
+        //printf("%f",randomFloat(0.8,1.2));
         PlaySound(this->sound_effect);
         shot_interval.Reset();
         return true;

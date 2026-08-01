@@ -7,11 +7,18 @@ CollisionLogic::CollisionLogic(Level_System* level_system)
     this->projectile_container = level_system->references.projectile_container;
     this->collectible_container = level_system->references.collectible_container;
     this->player_ship = level_system->references.player_ship;
+
+    health_pickup = make_unique<Health_Orb>(5,(Vector2){32,32});
     
     auto lambda = [this](int enemy_id)
     {
         player_ship->Data.credits += enemy_container->get_instance(enemy_id)->get_behaviour_data()->credit_reward;
         this->level_system->progression.Increase(1);
+        if (GetRandomValue(0,100) <= HEALTH_PICKUP_DROP_CHANCE)
+        {
+            collectible_container->add_Intances(health_pickup.get(),enemy_container->get_instance(enemy_id)->Get_Position());
+        }
+        
     };
     
     enemy_container->set_DeathCallback(lambda);

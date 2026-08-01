@@ -2,7 +2,9 @@
 
 
 Collectible_Behaviour::Collectible_Behaviour()
-{}
+{
+    Movement = (Vector2){0,0};
+}
 
 Collectible_Behaviour::~Collectible_Behaviour(){}
 
@@ -39,6 +41,12 @@ void Collectible_Instance::Set_Position(Vector2 position)
     this->hitbox.y = (position.y - (hitbox.height/2));
 }
 
+void Collectible_Instance::Move(Vector2 position)
+{
+    this->hitbox.x += position.x;
+    this->hitbox.y += position.y;
+}
+
 void Collectible_Instance::Set_Behaviour(Collectible_Behaviour* behaviour)
 {
     this->behaviour = behaviour;
@@ -73,6 +81,7 @@ void Collectible_Container::Draw()
         if (Instances[i].active)
         {
             Instances[i].Draw();
+            Instances[i].Move(Instances[i].behaviour->Movement);
         }
     }
 }

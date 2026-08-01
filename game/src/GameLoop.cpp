@@ -3,12 +3,18 @@
 void GameLoop::Init(GameplayState *GameState)
 {
     this->gameState_ptr = GameState;
-
     enemy_container.setup_deathAnims();
+
+    starter_skill = make_unique<Power_Shot>(&shaky_camera,&effects,5,0);
+    starter_skill.get()->description_id = 0;
+    
     player_ship = new Player((Vector2){50,250},&bullet_container,&effects,&shaky_camera);
+    player_ship->Skills[0] = starter_skill.get();
     ui = new Player_ui();
+
     level_system = new Level_System(player_ship,&enemy_container,&bullet_container,&effects,&collectible_container);
     l_ui = new Level_ui();
+
     collision_logic = new CollisionLogic(level_system);
 }
 
@@ -63,6 +69,8 @@ void GameLoop::Reset()
     bullet_container.Clear();
     effects.Clear();
     level_system->Reset();
+
+    player_ship->Skills[0] = starter_skill.get();
 }
 
 void GameLoop::CleanUp()

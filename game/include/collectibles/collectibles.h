@@ -8,6 +8,7 @@ class Collectible_Behaviour
 public:
     Texture2D texture;
     Vector2 size;
+    Vector2 Movement; // defaults to (0,0)
 
     virtual void Player_Interaction(Player* Player,bool *active) = 0;
 
@@ -21,8 +22,8 @@ class Collectible_Instance
 {
 protected:
     Rectangle hitbox;
-    Collectible_Behaviour* behaviour;
 public:
+    Collectible_Behaviour* behaviour;
     bool active;
     virtual void Player_Interaction(Player* Player);
 
@@ -31,6 +32,7 @@ public:
 
     Rectangle Get_Hitbox();
     void Set_Position(Vector2 position);
+    void Move(Vector2 position);
     void Set_Behaviour(Collectible_Behaviour* behaviour);
     void Draw();
 };

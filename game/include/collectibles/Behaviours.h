@@ -9,6 +9,7 @@ class Health_Orb : public Collectible_Behaviour
 public:
     int health_restore;
     Health_Orb(int amount,Vector2 size);
+    ~Health_Orb();
 
     void Draw(Rectangle destination);
     void Player_Interaction(Player* Player,bool *active);

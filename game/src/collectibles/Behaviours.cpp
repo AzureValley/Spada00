@@ -4,22 +4,30 @@
 //Health Drop
 Health_Orb::Health_Orb(int amount,Vector2 size)
 {
+    this->texture = LoadTexture("resources/Health_Pickup.png");
     this->health_restore = amount;
     this->size = size;
+    this->Movement = (Vector2){-0.5,0};
 }
+
+Health_Orb::~Health_Orb(){UnloadTexture(texture);}
 
 void Health_Orb::Draw(Rectangle destination)
 {
-    DrawCircle(destination.x + (destination.width/2),destination.y + (destination.height/2),size.x,WHITE);
+    DrawTexture(texture,destination.x,destination.y,WHITE);
+    //DrawCircle(destination.x + (destination.width/2),destination.y + (destination.height/2),size.x,WHITE);
 }
 
 void Health_Orb::Player_Interaction(Player* Player,bool *active)
 {
+    Player->Data.Increase_Health(health_restore);
+    /*
     Player->Data.Current_Hp += this->health_restore;
     if (Player->Data.Current_Hp > Player->Data.Max_Hp)
     {
         Player->Data.Current_Hp = Player->Data.Max_Hp;
     }
+    */
     *active = false;
 }
 
@@ -27,6 +35,7 @@ Money_Drop::Money_Drop()
 {
     this->size = (Vector2){32,32};
     this->amount = 0;
+    this->Movement = (Vector2){0,0};
 }
 
 Money_Drop::~Money_Drop(){}
@@ -52,6 +61,7 @@ Skill_Pickup::Skill_Pickup()
 {
     this->skill = nullptr;
     this->size = (Vector2){64,64};
+    this->Movement = (Vector2){0,0};
 }
 
 void Skill_Pickup::set_skill(Player_Skill* skill)
