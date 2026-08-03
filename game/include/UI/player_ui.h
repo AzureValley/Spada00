@@ -37,6 +37,7 @@ public:
     Player_ui();
     ~Player_ui();
 
+    void DrawAltShotAmmo(Shooting_Component * playerShootingComponent,Vector2 position);
     void DrawHpBar(float max_hp,float current_hp,Vector2 position);
     void DrawSpBar(float max_sp,float current_sp,Vector2 position);
     void DrawSkillButton(int skill_num,Vector2 positiion);

@@ -27,6 +27,15 @@ Player_ui::~Player_ui()
     UnloadTexture(this->SkillSlot_buttons);
 }
 
+void Player_ui::DrawAltShotAmmo(Shooting_Component * playerShootingComponent,Vector2 position)
+{
+    if (playerShootingComponent->alt_shot != nullptr && playerShootingComponent->alt_shot->current_Ammo > 0)
+    {
+        
+    }
+    
+}
+
 void Player_ui::DrawHpBar(float max_hp,float current_hp,Vector2 position)
 {
     DrawBarShadow(HpBar_SpriteSheet,HEALTH_BAR_WIDTH,HpBar_SpriteSheet.height,HEALTH_BAR_OFFSET,1,(Vector2Add(position,(Vector2){10,7})),BLACK);

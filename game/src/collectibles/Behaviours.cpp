@@ -7,7 +7,7 @@ Health_Orb::Health_Orb(int amount,Vector2 size)
     this->texture = LoadTexture("resources/Health_Pickup.png");
     this->health_restore = amount;
     this->size = size;
-    this->Movement = (Vector2){-0.5,0};
+    this->Movement = (Vector2){-1.0,0};
 }
 
 Health_Orb::~Health_Orb(){UnloadTexture(texture);}
