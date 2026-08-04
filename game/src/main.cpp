@@ -57,6 +57,7 @@ bool GameUpdate()
     {
     case MainMenu:
         menuScreen.Update();
+        gameloop.SetLanguage(menuScreen.selected_lang);
         break;
     case GameplayLoop:
         gameloop.Update();

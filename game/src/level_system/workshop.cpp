@@ -238,7 +238,7 @@ void Workshop_Menu::Init_Descriptions()
         "Buy this skill?", //5
         "Buy this skill?", //6
         "Drag and Drop skills here to sell them", //7
-        "Comprar" //8
+        "Buy" //8
     };
     this->descriptions.text[PORTUGUES] = 
     {
@@ -250,7 +250,7 @@ void Workshop_Menu::Init_Descriptions()
         "Comprar essa abilidade?", //5
         "Comprar essa abilidade?", //6
         "Clique e arraste abilidades aqui para vender-las", //7
-        "Buy" //8
+        "Comprar" //8
     };
 }
 

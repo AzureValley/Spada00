@@ -12,7 +12,7 @@ void Skill_Container::Init_Decriptions()
         "Hold the skill button then Release for a Devastating Shot", //2
         "Quickly Repair your ship", //3
         "Hold to become invulnerable and reflect projectiles", //4
-        "Freeze time, only your ship can move", //5
+        "Freeze time, only your ship can move for 6 seconds", //5
         "Fire a Powerfull Piercing Shot", //6
         "Fire a Deadly Explosive Missle", //7
         "Fire an Explosive Shot,Enemies killed by it causes another explosion", //8
@@ -25,12 +25,20 @@ void Skill_Container::Init_Decriptions()
 
     Skills_Descriptions.text[PORTUGUES] = 
     {
-        "Mova Rapidamente enquanto fica invulneravél", //0
-        "Segure o botão, solte para um desparo poderoso", //1
-        "Rapidamente Reparé a nave", //2
-        "Reflita projeteis inimigos contra eles", //3
-        "Dispare um Missel explosivo devastador" //4
-        "Inimigos mortos pela explosão desencadeia outa explosão" //5
+        "Tiro Concentrado de Energia", //0
+        "Mova Rapidamente enquanto fica invulneravél", //1
+        "Segure o botão, solte para um desparo poderoso", //2
+        "Rapidamente Reparé a nave", //3
+        "Reflita projeteis inimigos contra eles", //4
+        "Congele o Tempo, Apenas Sua nave pode se Mover por 6 segundos", //5
+        "Dispare uma lança de Energia perfurante", //6
+        "Dispare um missil explosivo", //7
+        "Um tiro explosivo, inimigos mortes causam outra explosão", // 8
+        "Um Projetil que Rouba Vida", //9
+        "Onda de Energia que Destroi projéteis inimigos", //10
+        "Substitui o tiro basico com tiros freneticos", //11
+        "Substitui o tiro basico com tiros que perseguem inimigos", //12
+        "Substitui o tiro basico com tiros em varias direções" //13
     };
 }
 

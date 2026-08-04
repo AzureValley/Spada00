@@ -5,22 +5,61 @@ void MenuScreen::Init(GameplayState * GameState)
     gameState_ptr = GameState;
     animation_started = false;
 
+    gameTitle = LoadTexture("resources/GameTitle.png");
+    background = LoadTexture("resources/Starry_BackGround.png");
+    IconFrame = LoadTexture("resources/icon_frame.png");
+
     Station.set_spritesheet(LoadTexture("resources/StarterMenuStation.png"),256,240,19,9,false);
     Station.set_position(InitialWidth/2,320);
     StationRing.set_spritesheet(LoadTexture("resources/StationRing.png"),256,240,2,12,true);
     StationRing.set_position(InitialWidth/2,320);
+
+    brasilFlag = LoadTexture("resources/brasil.png");
+    ptButton = LoadTexture("resources/Playbutton_ptbr.png");
+    ptButtonSelec = LoadTexture("resources/PlaybuttonSelected_ptbr.png");
+    usFlag = LoadTexture("resources/burger.png");
+    enButton = LoadTexture("resources/Playbutton_en.png");
+    enButtonSelec = LoadTexture("resources/PlaybuttonSelected_en.png");
+
+    PlayPortuguese.Init(ptButton,ptButtonSelec,(Vector2){800,200},std::bind(StartGameplay,this,PORTUGUES));
+    PlayEnglish.Init(enButton,enButtonSelec,(Vector2){800,320},std::bind(StartGameplay,this,ENGLISH));
+}
+
+void MenuScreen::DrawIconInFrame(Texture2D Icon, int x,int y)
+{
+    int x_centered = x - Icon.width/2;
+    int y_centred = y - Icon.height/2;
+
+    DrawTexture(this->IconFrame,x_centered,y_centred,WHITE);
+    DrawTexture(Icon,x_centered+5,y_centred+5,WHITE);
 }
 
 void MenuScreen::Draw()
 {
+    DrawTexture(background,0,0,WHITE);
     Station.Draw();
     StationRing.Draw();
+
+    if (!animation_started)
+    {
+        DrawTexture(gameTitle,(InitialWidth/2)-(gameTitle.width/2),25,WHITE);
+        PlayPortuguese.Draw();
+        //DrawTexture(brasilFlag,740,180,WHITE);
+        DrawIconInFrame(brasilFlag,760,228);
+        PlayEnglish.Draw();
+        //DrawTexture(usFlag,740,260,WHITE);
+        DrawIconInFrame(usFlag,760,348);
+    }
+    
 }
 
 void MenuScreen::Update()
 {
     StationRing.Update();
     Station.Update();
+    PlayPortuguese.Update();
+    PlayEnglish.Update();
+
     if (IsKeyPressed(KEY_SPACE))
     {
         Station.Reset();
@@ -31,11 +70,32 @@ void MenuScreen::Update()
     {
         if (!Station.Active())
         {
+            animation_started = false;
             *gameState_ptr = GameplayLoop;
             Station.Reset();
             Station.current_frame = Station.max_frames; //to make it default to drawing the first frame when inactive
         }
         
     }
+}
+
+void MenuScreen::CleanUp()
+{
+    UnloadTexture(gameTitle);
+    UnloadTexture(background);
+    UnloadTexture(IconFrame);
+    UnloadTexture(brasilFlag);
+    UnloadTexture(ptButton);
+    UnloadTexture(ptButtonSelec);
+    UnloadTexture(usFlag);
+    UnloadTexture(enButton);
+    UnloadTexture(enButtonSelec);
+}
+
+void MenuScreen::StartGameplay(LANGUAGE selected_lang)
+{
+    Station.Reset();
+    this->selected_lang = selected_lang;
+    animation_started = true;
 }
 

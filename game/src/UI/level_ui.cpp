@@ -29,7 +29,7 @@ void Level_ui::DrawProgressBar(float current_level_progress,float next_level,int
     DrawBarSegment(ProgressBar,0,PROGRESS_BAR_WIDTH,ProgressBar.height,0,1.0,(Vector2){x,y});
     
     DrawTexture(NumberCounter,x-NumberCounter.width,y,WHITE);
-    DrawText(TextFormat("%d/%d",(int)current_level_progress,(int)next_level),x-NumberCounter.width+10,y+7,15,WHITE);
+    DrawText(TextFormat("%d/%d",(int)current_level_progress,(int)next_level),x-NumberCounter.width+13,y+10,18,WHITE);
 }
 
 void Level_ui::DrawPauseBar(float current_pause_progress,float next_pause,int x, int y)

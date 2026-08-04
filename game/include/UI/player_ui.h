@@ -32,7 +32,7 @@ private:
     //Rectangle sp_filling,sp_foam;
     float sp_filling,sp_foam;
 
-    Texture2D SkillSlot_Frame,SkillSlot_buttons,Cred_Counter;
+    Texture2D SkillSlot_Frame,SkillSlot_buttons,Cred_Counter,Num_Counter;
 public:
     Player_ui();
     ~Player_ui();

@@ -12,13 +12,20 @@ struct MenuScreen
     LANGUAGE selected_lang;
     bool animation_started;
     animated_sprite Station,StationRing;
+    Texture2D background,gameTitle,IconFrame;
     
     Button PlayPortuguese,PlayEnglish;
+    Texture2D brasilFlag,ptButton,ptButtonSelec,usFlag,enButton,enButtonSelec;
+
+    Button Controls,Credits;
+    Texture2D controlsIcon,contButton,contButtonSelec,creditsIcons,credButton,credButtonSelec;
 
     void Init(GameplayState * GameState);
+    void DrawIconInFrame(Texture2D Icon,int x,int y);
     void Draw();
     void Update();
+    void CleanUp();
 
     //CallBack Functions for the buttons
-    void StartAnimation();
+    void StartGameplay(LANGUAGE selected_lang);
 };

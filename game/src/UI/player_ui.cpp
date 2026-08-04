@@ -16,6 +16,7 @@ Player_ui::Player_ui()
     this->SkillSlot_Frame = LoadTexture("resources/Ui_Sprites/SkillSlot_Frame.png");
     this->SkillSlot_buttons = LoadTexture("resources/Ui_Sprites/buttons.png");
     this->Cred_Counter = LoadTexture("resources/Ui_Sprites/Cred_Counter.png");
+    this->Num_Counter = LoadTexture("resources/Ui_Sprites/Number_Display_Frame.png");
 }
 
 Player_ui::~Player_ui()
@@ -31,7 +32,9 @@ void Player_ui::DrawAltShotAmmo(Shooting_Component * playerShootingComponent,Vec
 {
     if (playerShootingComponent->alt_shot != nullptr && playerShootingComponent->alt_shot->current_Ammo > 0)
     {
-        
+        DrawTexture(Num_Counter,position.x,position.y,WHITE);
+        DrawText(TextFormat("%d/%d",playerShootingComponent->alt_shot->current_Ammo,playerShootingComponent->alt_shot->Ammo)
+        ,position.x+5,position.y+5,18,WHITE);
     }
     
 }
@@ -181,6 +184,7 @@ void Player_ui::DrawPlayer_Ui(Player *player)
     DrawHpBar(player->Data.Max_Hp,player->Data.Current_Hp,(Vector2){20,502});
     
     DrawCreds(player->Data.credits,(Vector2){430,576-32});
+    DrawAltShotAmmo(&player->Data.shooting_component,(Vector2){0,GetScreenHeight()-gameplay_height_max-32});
 
     int current_sp = player->Data.Current_Sp;
     DrawSkillSlot(player->Skills[0],0,current_sp,(Vector2){510,505});
