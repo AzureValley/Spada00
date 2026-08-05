@@ -27,8 +27,12 @@ void MenuScreen::Init(GameplayState * GameState)
     controlsIcon = LoadTexture("resources/controlsIcon.png");
     contButton = LoadTexture("resources/contButton.png");
     contButtonSelec = LoadTexture("resources/contButtonSelected.png");
+    creditsIcon = LoadTexture("resources/credit_icon.png");
+    credButton = LoadTexture("resources/credButton.png");
+    credButtonSelec = LoadTexture("resources/credButtonSelected.png");
 
-    Controls.Init(contButton,contButtonSelec,(Vector2){150,200},std::bind(&MenuScreen::GoToControlsScreen,this));
+    Controls.Init(contButton,contButtonSelec,(Vector2){130,200},std::bind(&MenuScreen::GoToControlsScreen,this));
+    Credits.Init(credButton,credButtonSelec,(Vector2){130,320},std::bind(&MenuScreen::GoToCreditsScreen,this));
 }
 
 void MenuScreen::DrawIconInFrame(Texture2D Icon, int x,int y)
@@ -57,7 +61,9 @@ void MenuScreen::Draw()
         DrawIconInFrame(usFlag,760,348);
 
         Controls.Draw();
-        DrawIconInFrame(controlsIcon,310,228);
+        DrawIconInFrame(controlsIcon,280,228);
+        Credits.Draw();
+        DrawIconInFrame(creditsIcon,280,348);
     }
     
 }

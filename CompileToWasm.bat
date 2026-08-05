@@ -1,3 +1,3 @@
-busybox sh -c "em++ -std=c++20 -o WasmBin/Spada00.html game/src/*.cpp game/src/collectibles/*.cpp game/src/enemy/*.cpp game/src/level_system/*.cpp game/src/player/*.cpp game/src/player/skills/*.cpp game/src/projectiles/*.cpp game/src/UI/*.cpp -Os -Wall -L. -lraylib -I raylib-master/src -I game/include -s USE_GLFW=3 -s ASYNCIFY --preload-file resources -Wno-c++11-narrowing -s TOTAL_MEMORY=67108864 --shell-file raylib-master/src/minshell.html"
+busybox sh -c "em++ -std=c++20 -o WasmBin/Spada00.html game/src/*.cpp game/src/collectibles/*.cpp game/src/enemy/*.cpp game/src/level_system/*.cpp game/src/player/*.cpp game/src/player/skills/*.cpp game/src/projectiles/*.cpp game/src/UI/*.cpp -Os -Wall -L. -lraylib -I raylib-master/src -I game/include -s USE_GLFW=3 -s ASYNCIFY --preload-file resources -Wno-c++11-narrowing -s TOTAL_MEMORY=33554432 --shell-file raylib-master/src/minshell.html"
 
 pause
