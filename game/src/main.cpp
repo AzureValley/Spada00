@@ -46,6 +46,7 @@ void GameInit()
 void GameCleanup()
 {
     UnloadRenderTexture(target);
+    menuScreen.CleanUp();
     gameloop.CleanUp();
 }
 

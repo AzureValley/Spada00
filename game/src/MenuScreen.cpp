@@ -21,8 +21,14 @@ void MenuScreen::Init(GameplayState * GameState)
     enButton = LoadTexture("resources/Playbutton_en.png");
     enButtonSelec = LoadTexture("resources/PlaybuttonSelected_en.png");
 
-    PlayPortuguese.Init(ptButton,ptButtonSelec,(Vector2){800,200},std::bind(StartGameplay,this,PORTUGUES));
-    PlayEnglish.Init(enButton,enButtonSelec,(Vector2){800,320},std::bind(StartGameplay,this,ENGLISH));
+    PlayPortuguese.Init(ptButton,ptButtonSelec,(Vector2){800,200},std::bind(&MenuScreen::StartGameplay,this,PORTUGUES));
+    PlayEnglish.Init(enButton,enButtonSelec,(Vector2){800,320},std::bind(&MenuScreen::StartGameplay,this,ENGLISH));
+
+    controlsIcon = LoadTexture("resources/controlsIcon.png");
+    contButton = LoadTexture("resources/contButton.png");
+    contButtonSelec = LoadTexture("resources/contButtonSelected.png");
+
+    Controls.Init(contButton,contButtonSelec,(Vector2){150,200},std::bind(&MenuScreen::GoToControlsScreen,this));
 }
 
 void MenuScreen::DrawIconInFrame(Texture2D Icon, int x,int y)
@@ -49,6 +55,9 @@ void MenuScreen::Draw()
         PlayEnglish.Draw();
         //DrawTexture(usFlag,740,260,WHITE);
         DrawIconInFrame(usFlag,760,348);
+
+        Controls.Draw();
+        DrawIconInFrame(controlsIcon,310,228);
     }
     
 }
@@ -97,5 +106,15 @@ void MenuScreen::StartGameplay(LANGUAGE selected_lang)
     Station.Reset();
     this->selected_lang = selected_lang;
     animation_started = true;
+}
+
+void MenuScreen::GoToControlsScreen()
+{
+
+}
+
+void MenuScreen::GoToCreditsScreen()
+{
+
 }
 

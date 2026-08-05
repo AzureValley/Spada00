@@ -25,10 +25,10 @@ bool Explosion_Instance::can_Explode(int activation_frame)
 
 void Explosion::Init_Instance(projectile_instance_data* data)
 {
-    std::cout << "Got here\n";
+    ////std::cout << "Got here\n";
     for (Explosion_Instance &instance : explosion_instances)
     {
-        std::cout << "boop";
+        //std::cout << "boop";
         if (!instance.active)
         {
             //std::cout << "i don't think im here....\n";
@@ -39,7 +39,7 @@ void Explosion::Init_Instance(projectile_instance_data* data)
             instance.ID = data->ID;
             instance.anim_data = effects->add(explosion_Animation,data->getCenter());
 
-            std::cout << "\nim there!\n";
+            //std::cout << "\nim there!\n";
 
             return;
         }
@@ -61,7 +61,6 @@ Explosion::Explosion(int Max_Explosions,Enemy_Container * enemy_container,visual
 
 void Explosion::Set_ExplosionData(int damage,int radius,int activation_frame)
 {
-    this->damage = 0;
     this->explosion_dmg = damage;
     this->radius = radius;
     this->activation_frame = activation_frame;
@@ -77,7 +76,7 @@ void Explosion::Update(projectile_instance_data* data)
 {
     for (Explosion_Instance &instance : explosion_instances)
     {
-        std::cout << "checking "<< "Data: "<< data->ID << "Instance: "<< instance.ID << "\n";
+        //std::cout << "checking "<< "Data: "<< data->ID << "Instance: "<< instance.ID << "\n";
         if (data->ID == instance.ID)
         {
             //std::cout << "checking\n";
@@ -86,7 +85,7 @@ void Explosion::Update(projectile_instance_data* data)
                 AOE_damage(data);
                 instance.de_activate();
                 data->active = false;
-                std::cout << "arrived\n";
+                //std::cout << "arrived\n";
             }
             return;
         }
@@ -123,7 +122,7 @@ void Echo_Explosion::AOE_damage(projectile_instance_data* data)
         if (enemy_container->get_instance(i)->get_status() == ACTIVE 
             && CheckCollisionCircleRec(data->getCenter(),radius,enemy_container->get_instance_data(i)->hitbox))
         {
-            enemy_container->dealDamage(i,damage,effects);
+            enemy_container->dealDamage(i,this->explosion_dmg,effects);
             if (enemy_container->get_instance(i)->get_status() == DEFEATED)
             {
                 bullet_container->add_projectile(this,enemy_container->get_instance(i)->Get_Position());

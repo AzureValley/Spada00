@@ -17,8 +17,8 @@ struct MenuScreen
     Button PlayPortuguese,PlayEnglish;
     Texture2D brasilFlag,ptButton,ptButtonSelec,usFlag,enButton,enButtonSelec;
 
-    Button Controls,Credits;
-    Texture2D controlsIcon,contButton,contButtonSelec,creditsIcons,credButton,credButtonSelec;
+    Button Controls;
+    Texture2D controlsIcon,contButton,contButtonSelec;
 
     void Init(GameplayState * GameState);
     void DrawIconInFrame(Texture2D Icon,int x,int y);
@@ -28,4 +28,6 @@ struct MenuScreen
 
     //CallBack Functions for the buttons
     void StartGameplay(LANGUAGE selected_lang);
+    void GoToControlsScreen();
+    void GoToCreditsScreen();
 };

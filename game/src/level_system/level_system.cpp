@@ -46,6 +46,7 @@ void Level_System::Update()
 {
     //PortalAnimation.Update();
     background.Update();
+
     switch (current_state)
     {
     case PAUSE_SETUP: // a piece of code that i want to run just once before going to pause state

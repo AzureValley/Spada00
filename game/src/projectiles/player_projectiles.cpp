@@ -514,7 +514,7 @@ void Chaser_Shot::On_Hit_Effect(projectile_instance_data * data, visualEffects_S
 Explosive_Missle::Explosive_Missle(int damage,int speed,Shaky_Camera * camera,Projectile_Container * bullet_container,Enemy_Container * enemy_container,visualEffects_System * effects)
     : Player_ProjectileData(0,speed,(Vector2){64,32})
 {
-
+    this->damage = 0;
     this->texture = LoadTexture("resources/PlayerSprites/Explosive_Missle.png");
     this->camera = camera;
     this->bullet_container = bullet_container;
@@ -549,7 +549,7 @@ void Explosive_Missle::On_Hit_Effect(projectile_instance_data* data,visualEffect
 //----------------------------------------------------------------------------------------------------------
 
 Echo_Shot::Echo_Shot(int damage,int speed,Projectile_Container * bullet_container,Enemy_Container * enemy_container,visualEffects_System * effects)
-    : Player_ProjectileData(damage,speed,(Vector2){32,32})
+    : Player_ProjectileData(0,speed,(Vector2){32,32})
 {
     this->texture = LoadTexture("resources/PlayerSprites/Echo_Shot_Projectile.png");
     this->bullet_container = bullet_container;

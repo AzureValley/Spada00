@@ -27,11 +27,12 @@ void GameLoop::SetLanguage(LANGUAGE current_lang)
 void GameLoop::Update()
 {
     player_ship->Update();
+   
     if (!player_ship->Data.timeStopped)
     {
         enemy_container.Update();
         bullet_container.Update();
-        level_system->Update();
+        level_system->Update(); //Index out of bounds here
     }
     effects.Update();
 
@@ -42,7 +43,7 @@ void GameLoop::Update()
         //*gameState_ptr = GameOver;
         Reset();
     }
-    
+
 }
 
 void GameLoop::Draw()

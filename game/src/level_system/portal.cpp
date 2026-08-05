@@ -50,25 +50,25 @@ void Portal::Set_Reward_Skill(Player_Skill * skill)
 
 void Portal::Select_Reward()
 {
-    UnSelect_Reward();
-
-    //int random_number = GetRandomValue(0,reward->Availabe_Skills.size() -1);
-    //Player_Skill * selected_skill = reward->Availabe_Skills[random_number];
-    Player_Skill * selected_skill = reward->skill_container.randSkill_Select();
     
+    UnSelect_Reward();
+    Player_Skill * selected_skill = reward->skill_container.randSkill_Select();
+
+    //this->Set_Reward_Money(40);
     if (selected_skill->usage == AVAILABLE)
     {
-        this->reward_type = NEW_SKILL;
         selected_skill->usage = SELECTED;
         this->Set_Reward_Skill(selected_skill);
-        //this->next_pause = reward->Skill_Cost[random_number];
-        std::cout << "--> Heyyy i just selected the reward!"<< selected_skill->description_id << "\n";
     }else
     {
-        this->reward_type = MONEY;
         this->Set_Reward_Money(selected_skill->Cost);
-        std::cout << "--> Heyyy i just saw the same reward!"<< selected_skill->description_id << "\n";
     }
+    
+    
+    //this->Set_Reward_Skill(reward->skill_container.Availabe_Skills.at(0));
+    //std::cout << "--> Heyyy i just saw the same reward!"<< selectedSkill->description_id << "\n";
+
+    
     //this->next_pause = reward->Availabe_Skills[random_number]->Cost/COST_PER_PAUSE;
     //this->next_pause = 1;
 }
