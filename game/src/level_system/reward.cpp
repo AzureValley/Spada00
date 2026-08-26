@@ -238,5 +238,5 @@ void Reward::Reset()
     {
         skill_container.Availabe_Skills[i]->usage = AVAILABLE;
     }
-    
+    Selected_Reward = nullptr;
 }

@@ -16,6 +16,10 @@ void GameLoop::Init(GameplayState *GameState)
     l_ui = new Level_ui();
 
     collision_logic = new CollisionLogic(level_system);
+
+    playerDeathAnim.set_spritesheet(LoadTexture("resources/PlayerDeath.png"),64,64,10,10,false);
+    DeathEffect_Flag = false;
+
 }
 
 void GameLoop::SetLanguage(LANGUAGE current_lang)
@@ -32,7 +36,7 @@ void GameLoop::Update()
     {
         enemy_container.Update();
         bullet_container.Update();
-        level_system->Update(); //Index out of bounds here
+        level_system->Update(); 
     }
     effects.Update();
 
@@ -40,8 +44,21 @@ void GameLoop::Update()
     collision_logic->handle_collision();
     if (player_ship->Data.Current_Hp <= 0)
     {
-        //*gameState_ptr = GameOver;
-        Reset();
+        if (!DeathEffect_Flag)
+        {
+            DeathEffect_Flag = true;
+            playerDeathAnim.set_position(player_ship->Data.GetPosition().x,player_ship->Data.GetPosition().y);
+            effects.add(&playerDeathAnim);
+            player_ship->ChangePosition((Vector2){0,-700});
+        }else
+        {
+            if (!playerDeathAnim.Active())
+            {
+                *gameState_ptr = GameOver;
+                Reset();
+            }
+            
+        }  
     }
 
 }
@@ -66,12 +83,14 @@ void GameLoop::Draw()
 void GameLoop::Reset()
 {
     player_ship->Reset();
+    player_ship->ChangePosition((Vector2){50,250});
     enemy_container.Clear();
     bullet_container.Clear();
     effects.Clear();
     level_system->Reset();
 
     player_ship->Skills[0] = starter_skill.get();
+    DeathEffect_Flag = false;
 }
 
 void GameLoop::CleanUp()

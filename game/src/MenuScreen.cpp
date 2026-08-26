@@ -10,9 +10,9 @@ void MenuScreen::Init(GameplayState * GameState)
     IconFrame = LoadTexture("resources/icon_frame.png");
 
     Station.set_spritesheet(LoadTexture("resources/StarterMenuStation.png"),256,240,19,9,false);
-    Station.set_position(InitialWidth/2,320);
+    Station.set_position(InitialWidth/2,340);
     StationRing.set_spritesheet(LoadTexture("resources/StationRing.png"),256,240,2,12,true);
-    StationRing.set_position(InitialWidth/2,320);
+    StationRing.set_position(InitialWidth/2,340);
 
     brasilFlag = LoadTexture("resources/brasil.png");
     ptButton = LoadTexture("resources/Playbutton_ptbr.png");
@@ -27,7 +27,7 @@ void MenuScreen::Init(GameplayState * GameState)
     controlsIcon = LoadTexture("resources/controlsIcon.png");
     contButton = LoadTexture("resources/contButton.png");
     contButtonSelec = LoadTexture("resources/contButtonSelected.png");
-    creditsIcon = LoadTexture("resources/credit_icon.png");
+    creditsIcon = LoadTexture("resources/creditsIcon.png");
     credButton = LoadTexture("resources/credButton.png");
     credButtonSelec = LoadTexture("resources/credButtonSelected.png");
 
@@ -61,11 +61,12 @@ void MenuScreen::Draw()
         DrawIconInFrame(usFlag,760,348);
 
         Controls.Draw();
-        DrawIconInFrame(controlsIcon,280,228);
+        DrawIconInFrame(controlsIcon,290,228);
         Credits.Draw();
-        DrawIconInFrame(creditsIcon,280,348);
+        DrawIconInFrame(creditsIcon,290,348);
     }
     
+    DrawText("Made With Raylib <3",400,510,20,WHITE);
 }
 
 void MenuScreen::Update()
@@ -74,13 +75,15 @@ void MenuScreen::Update()
     Station.Update();
     PlayPortuguese.Update();
     PlayEnglish.Update();
+    Controls.Update();
 
+    /*
     if (IsKeyPressed(KEY_SPACE))
     {
         Station.Reset();
         animation_started = true;
     }
-    
+    */
     if (animation_started)
     {
         if (!Station.Active())
@@ -116,7 +119,7 @@ void MenuScreen::StartGameplay(LANGUAGE selected_lang)
 
 void MenuScreen::GoToControlsScreen()
 {
-
+    *gameState_ptr = ControlsMenu;
 }
 
 void MenuScreen::GoToCreditsScreen()

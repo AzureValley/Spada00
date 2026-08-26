@@ -24,13 +24,17 @@ Use this as a starting point or replace it with your code.
 
 #include "resolution.h"
 #include "GameState.h"
+#include "ControlsScreen.h"
 #include "MenuScreen.h"
+#include "GameOverScreen.h"
 #include "GameLoop.h"
 
 GameplayState GameState;
 
 GameLoop gameloop;
 MenuScreen menuScreen;
+ControlsScreen controlsScreen;
+GameOverScreen gameOverScreen;
 
 RenderTexture2D target;
 float Scale;
@@ -39,7 +43,9 @@ void GameInit()
 {
     GameState = MainMenu;
     
+    controlsScreen.Init(&GameState);
     menuScreen.Init(&GameState);
+    gameOverScreen.Init(&GameState);
     gameloop.Init(&GameState);
 }
 
@@ -48,6 +54,8 @@ void GameCleanup()
     UnloadRenderTexture(target);
     menuScreen.CleanUp();
     gameloop.CleanUp();
+    controlsScreen.CleanUp();
+    gameOverScreen.Cleanup();
 }
 
 bool GameUpdate()
@@ -63,7 +71,12 @@ bool GameUpdate()
     case GameplayLoop:
         gameloop.Update();
         break;
-    
+    case ControlsMenu:
+        controlsScreen.Update();
+        break;
+    case GameOver:
+        gameOverScreen.Update();
+        break;
     default:
         break;
     }
@@ -82,7 +95,12 @@ void GameDraw()
     case GameplayLoop:
         gameloop.Draw();
         break;
-    
+    case ControlsMenu:
+        controlsScreen.Draw();
+        break;
+    case GameOver:
+        gameOverScreen.Draw();
+        break;
     default:
         break;
     }

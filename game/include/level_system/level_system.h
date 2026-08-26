@@ -21,7 +21,7 @@
 #include "resolution.h"
 
 #define MAX_LEVEL 10
-#define NEXT_LEVEL_INCREASE 5
+#define NEXT_LEVEL_INCREASE 2
 #define STARTER_REQUIREMENT 5
 #define COST_PER_PAUSE 20
 

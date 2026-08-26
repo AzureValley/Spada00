@@ -139,8 +139,11 @@ void Level_System::DrawForeground()
 
 void Level_System::Reset()
 {
+    this->current_state = PAUSE_SETUP;
+
     reward.Reset();
     shop.Reset();
+    progression.Reset();
 }
 
 

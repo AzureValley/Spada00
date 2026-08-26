@@ -64,7 +64,6 @@ void Change_altFire::Activate(Player_Data *data,Player_References *references)
             this->Active = true;
         }
     }
-    
 }
 
 void Change_altFire::Update(Player_Data *data,Player_References *references)

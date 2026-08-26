@@ -64,6 +64,9 @@ struct GameLoop
     Level_ui *l_ui;
     CollisionLogic *collision_logic;
 
+    animated_sprite playerDeathAnim;
+    bool DeathEffect_Flag;
+
     Shaky_Camera shaky_camera;
 
     void Init(GameplayState *GameState);
