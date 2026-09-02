@@ -7,7 +7,6 @@
     it's messy but it will do the trick
 */
 
-
 void EnemyType_List::Init(Player* player_ship,Enemy_Container* enemy_container,Projectile_Container* projectile_container,visualEffects_System * effects)
 {
     enemy_textures.push_back(LoadTexture("resources/EnemySprites/Rotator.png"));
@@ -15,6 +14,8 @@ void EnemyType_List::Init(Player* player_ship,Enemy_Container* enemy_container,P
 
     enemy_textures.push_back(LoadTexture("resources/EnemySprites/Gunner.png"));
     addType("Gunner",new gunner(enemy_textures.back(),128,60,5,1,projectile_container));
+
+    addType("Bouncer",new bouncer(5,8));
 }
 
 void Enemy_Spawner::DeclareEnemySpawns()
@@ -37,6 +38,11 @@ void Enemy_Spawner::DeclareEnemySpawns()
     data02.addEnemy("Rotator",(Vector2){40,32});
     data02.setRandomPosition((Vector2){InitialWidth+64,100},(Vector2){InitialWidth+64,InitialHeight-150});
     addSpawnData(data02);
+
+    SpawnData data03;
+    data03.addEnemy("Bouncer",(Vector2){0,0});
+    data03.setFixedPosition((Vector2){InitialWidth,200});
+    addSpawnData(data03);
 }
 
 /*

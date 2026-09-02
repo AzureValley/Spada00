@@ -14,6 +14,17 @@ enemy_data::enemy_data(Texture2D texture, int hitbox_width, int hitbox_height, i
     this->credit_reward = 1;
 }
 
+enemy_data::enemy_data(int hitbox_width, int hitbox_height, int hp, int speed)
+{
+    this->size.x = hitbox_width;
+    this->size.y = hitbox_height;
+    this->Max_Hp = hp;
+    this->speed = speed;
+
+    this->collision_damage = 3;
+    this->credit_reward = 1; 
+}
+
 enemy_data::~enemy_data(){}
 
 void enemy_data::Draw(enemy_instance_data data)
@@ -238,7 +249,8 @@ void Enemy_Container::Clear()
 {
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
-        this->instances[i].data.Hp = 0;
+       // this->instances[i].data.Hp = 0;
+       this->instances[i].Take_Damage(this->instances[i].data.Hp);
     }
     
 }

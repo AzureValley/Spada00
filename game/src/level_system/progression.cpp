@@ -24,6 +24,7 @@ void Progression::Increase(int amount)
         current_progress = 0;
         next_level_progress += NEXT_LEVEL_INCREASE;
         current_pause_progress++;
+        dificulty_level++;
         if (current_pause_progress == pause)
         {
             *current_state = PAUSE_SETUP;

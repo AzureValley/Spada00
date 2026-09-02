@@ -17,7 +17,8 @@ void GameLoop::Init(GameplayState *GameState)
 
     collision_logic = new CollisionLogic(level_system);
 
-    playerDeathAnim.set_spritesheet(LoadTexture("resources/PlayerDeath.png"),64,64,10,10,false);
+    playerDeathAnim.set_spritesheet(LoadTexture("resources/PlayerDeath.png"),128,128,10,10,false);
+    playerDeathSfx = LoadSound("resources/audio/PlayerDeath.wav");
     DeathEffect_Flag = false;
 
 }
@@ -50,17 +51,16 @@ void GameLoop::Update()
             playerDeathAnim.set_position(player_ship->Data.GetPosition().x,player_ship->Data.GetPosition().y);
             effects.add(&playerDeathAnim);
             player_ship->ChangePosition((Vector2){0,-700});
+            PlaySound(playerDeathSfx);
         }else
         {
             if (!playerDeathAnim.Active())
             {
                 *gameState_ptr = GameOver;
                 Reset();
-            }
-            
+            } 
         }  
     }
-
 }
 
 void GameLoop::Draw()
@@ -100,4 +100,6 @@ void GameLoop::CleanUp()
     delete level_system;
     delete l_ui;
     delete collision_logic;
+
+    UnloadSound(playerDeathSfx);
 }

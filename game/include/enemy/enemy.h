@@ -42,6 +42,7 @@ public:
     Vector2 size;
     int Max_Hp, speed, collision_damage, credit_reward;
     enemy_data(Texture2D texture, int hitbox_width, int hitbox_height, int hp, int speed);
+    enemy_data(int hitbox_width, int hitbox_height, int hp, int speed);
     ~enemy_data();
 
     virtual void Draw(enemy_instance_data data);

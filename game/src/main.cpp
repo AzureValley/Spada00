@@ -36,6 +36,9 @@ MenuScreen menuScreen;
 ControlsScreen controlsScreen;
 GameOverScreen gameOverScreen;
 
+Music MenuMusic;
+Music GameplayMusic;
+
 RenderTexture2D target;
 float Scale;
 
@@ -47,6 +50,16 @@ void GameInit()
     menuScreen.Init(&GameState);
     gameOverScreen.Init(&GameState);
     gameloop.Init(&GameState);
+
+    MenuMusic = LoadMusicStream("resources/audio/MenuMusic.mp3");
+    MenuMusic.looping = true;
+
+    PlayMusicStream(MenuMusic);
+
+    GameplayMusic = LoadMusicStream("resources/audio/GameplayMusic.mp3");
+    GameplayMusic.looping = true;
+
+    PlayMusicStream(GameplayMusic);
 }
 
 void GameCleanup()
@@ -56,12 +69,23 @@ void GameCleanup()
     gameloop.CleanUp();
     controlsScreen.CleanUp();
     gameOverScreen.Cleanup();
+
+    UnloadMusicStream(GameplayMusic);
+    UnloadMusicStream(MenuMusic);
 }
 
 bool GameUpdate()
 {
     Scale = MIN((float)GetScreenWidth()/InitialWidth, (float)GetScreenHeight()/InitialHeight);
-
+    
+    if (GameState == GameplayLoop)
+    {
+        UpdateMusicStream(GameplayMusic);
+    }else
+    {
+        UpdateMusicStream(MenuMusic);
+    }
+    
     switch (GameState)
     {
     case MainMenu:

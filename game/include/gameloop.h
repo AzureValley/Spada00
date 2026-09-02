@@ -65,6 +65,7 @@ struct GameLoop
     CollisionLogic *collision_logic;
 
     animated_sprite playerDeathAnim;
+    Sound playerDeathSfx;
     bool DeathEffect_Flag;
 
     Shaky_Camera shaky_camera;

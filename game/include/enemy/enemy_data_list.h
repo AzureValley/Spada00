@@ -51,6 +51,41 @@ public:
     //void Draw(enemy_instance_data data);
 };
 
+class bouncer : public enemy_data
+{
+private:
+    Vector2 movement_direction[MAX_ENEMIES];
+public:
+    bouncer(int hp,int speed);
+
+    void Update(enemy_instance_data * data);
+    void Take_Damage(enemy_instance_data * data, int amount);
+};
+
+class barricade : public enemy_data
+{
+private:
+
+public:
+
+};
+
+class torpedo : public enemy_data
+{
+private:
+
+public:
+
+};
+
+class quadShooter : public enemy_data
+{
+private:
+
+public:
+
+};
+
 class dummy : public enemy_data
 {
 private:
