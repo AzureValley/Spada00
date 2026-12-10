@@ -1,5 +1,6 @@
 #include "enemy/enemy_spawner.h"
 #include <random>
+#include <iostream>
 
 void EnemyType_List::addType(const char * strKey,enemy_data * enemyType)
 {
@@ -113,18 +114,20 @@ void Enemy_Spawner::Spawn(int Difficulty)
             max = Difficulty+spawn_range;
         }
         
-        if (Difficulty > max - 5)
+        min = max - 5;
+        if (min < 0)
         {
-            min = max - 5;
-            if (min < 0)
-            {
-                min = 0;
-            }
+            min = 0;
         }
+
         RandomValue = GetRandomValue(min,max);
         this->spawn_data[RandomValue].Spawn(&this->enemyTypes,this->enemy_container);
+        std::cout << RandomValue;
+        std::cout << "\nMin: ";
+        std::cout << min;
+        std::cout << "\nMax: ";
+        std::cout << max;
     }
-    
 }
 
 Enemy_Spawner::~Enemy_Spawner(){}

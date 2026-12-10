@@ -82,6 +82,7 @@ void Player_Data::Reset()
     Current_Sp = 0;
     Sp_Regen = 1;
     Speed = SPEED;
+    credits = 0;
 
     vul_state = VULNERABLE;
     visible = true;

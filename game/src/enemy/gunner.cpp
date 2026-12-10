@@ -22,6 +22,7 @@ gunner::gunner(Texture2D texture, int hitbox_width, int hitbox_height, int hp,in
 
 gunner::~gunner(){
     UnloadTexture(gunner_shot_tex);
+    delete gunner_shot;
 }
 
 void gunner::Update(enemy_instance_data * data)

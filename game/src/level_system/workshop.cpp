@@ -234,7 +234,7 @@ void Workshop_Menu::Init_Descriptions()
         "Increase Energy Regen with Basic Shots", //1
         "Increase Ship Speed", //2
         "Close the Workshop Menu", //3
-        "Re Roll Skills to sell", //4
+        "Re Roll Skills to sell. Cost: 25 credits", //4
         "Buy this skill?", //5
         "Buy this skill?", //6
         "Drag and Drop skills here to sell them", //7
@@ -246,7 +246,7 @@ void Workshop_Menu::Init_Descriptions()
         "Aumente a regeneração de energia com tiros basicos", //1
         "Aumente velocidade da nave", //2
         "Feche o menu da oficina", //3
-        "Re-role Abilidades para vender", //4
+        "Re-role Abilidades para vender. Custo: 25 creditos", //4
         "Comprar essa abilidade?", //5
         "Comprar essa abilidade?", //6
         "Clique e arraste abilidades aqui para vender-las", //7
@@ -466,6 +466,7 @@ Player_Skill* Workshop_Menu::Select_Skill(Reward * reward)
 
 void Workshop_Menu::ReRollSkillSellers()
 {
+    /*
     bool Rerolled = false; // we want this function to spend money only if sucesfully rerolled
     Player_Skill * previous_Skill; // We do not want the seller to select the same skill again
     for (int i = 0; i < 2; i++)
@@ -477,6 +478,25 @@ void Workshop_Menu::ReRollSkillSellers()
             previous_Skill->usage = AVAILABLE;
             Rerolled = true;
         }
+    }
+    */
+
+    if (player->Data.credits >= ReRoll_Cost)
+    {
+        bool Rerolled = false;
+        Player_Skill * previous_Skill; // We do not want the seller to select the same skill again
+        for (int i = 0; i < 2; i++)
+        {
+            if (skills[i] != nullptr)
+            {
+                previous_Skill = skills[i];
+                skills[i] = Select_Skill(reward);
+                previous_Skill->usage = AVAILABLE;
+                Rerolled = true;
+            }
+        }
+
+        if (Rerolled){player->Data.credits -= ReRoll_Cost;}
     }
     
 }

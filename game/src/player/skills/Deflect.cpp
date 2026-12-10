@@ -34,6 +34,7 @@ void Deflect::onHold(Player_Data *data,Player_References *references)
             {
                 aux->affi = PLAYER;
                 aux->direction = {1,0};
+                aux->angle = 0;
             }
         }
         //Draining sp per_second

@@ -2,8 +2,9 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "animation.h"
+#include "resolution.h"
 #define MAX_PROJECTILES 50
-#define DISPLAY_BULLET_HITBOXES true
+#define DISPLAY_BULLET_HITBOXES false
 /*
     Using something Similar to a Fly Weight Pattern
     Each projectile Instance is just a simple struct

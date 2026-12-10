@@ -50,6 +50,8 @@ void enemy_data::Take_Damage(enemy_instance_data * data, int amount)
 {
     data->Hp -= amount;
 }
+
+void enemy_data::Reset(){}
 //-------------------------------------------------------------------------------------------------------
 //Enemy Instance methods
 //-------------------------------------------------------------------------------------------------------
@@ -249,8 +251,8 @@ void Enemy_Container::Clear()
 {
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
-       // this->instances[i].data.Hp = 0;
-       this->instances[i].Take_Damage(this->instances[i].data.Hp);
+       this->instances[i].data.Hp = 0;
+       // this->instances[i].Take_Damage(this->instances[i].data.Hp);
     }
     
 }

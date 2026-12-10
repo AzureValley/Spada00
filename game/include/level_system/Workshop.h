@@ -11,7 +11,7 @@
 #define BASE_UPGRADE_COST 50
 #define UPGGRADE_COST_INCREASE 50
 
-
+#define ReRoll_Cost 25
 
 struct Text_Box
 {

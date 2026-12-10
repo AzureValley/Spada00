@@ -49,34 +49,34 @@ void Skill_Container::Init(References references)
     this->add_skill(new Dash(references.player_ship->Data.sprite_sheet,3,30),1);
     this->add_skill(new Charge_Shot(10,50),2);
     this->add_skill(new Insta_Healing(15,10,50),3);
-    this->add_skill(new Deflect(3,30),4);
-    this->add_skill(new TimeStop(&references.player_ship->Data.timeStopped,30,90),5);
+    this->add_skill(new Deflect(4,30),4);
+    this->add_skill(new TimeStop(&references.player_ship->Data.timeStopped,35,90),5);
     
-    specialProjectile_Shot * lance = new specialProjectile_Shot("resources/PlayerSprites/Piercing_Lance_Icon.png",80,100,0,30);
+    specialProjectile_Shot * lance = new specialProjectile_Shot("resources/PlayerSprites/Piercing_Lance_Icon.png",80,100,15,30);
     lance->set_ProjData(new Piercing_Shot("resources/PlayerSprites/Piercing_Lance.png",80,32,5,18,5));
     lance->set_Animation("resources/PlayerSprites/Ballista.png",128,128,15,15,8);
     lance->set_SoundEffect("resources/audio/slimeball.wav");
     this->add_skill(lance,6);
     
-    specialProjectile_Shot * missle = new specialProjectile_Shot("resources/PlayerSprites/Explosive_Missle_Icon.png",32,100,0,70);
+    specialProjectile_Shot * missle = new specialProjectile_Shot("resources/PlayerSprites/Explosive_Missle_Icon.png",32,100,20,70);
     missle->set_ProjData(new Explosive_Missle(20,10,references.camera,references.projectile_container,references.enemy_container,references.effects));
     missle->set_Animation("resources/PlayerSprites/missle shot anim.png",128,128,14,15,7);
     missle->set_SoundEffect("resources/audio/iceball.wav");
     this->add_skill(missle,7);
     
-    specialProjectile_Shot * echo = new specialProjectile_Shot("resources/PlayerSprites/Echo_Shot_Icon.png",60,100,0,80);
+    specialProjectile_Shot * echo = new specialProjectile_Shot("resources/PlayerSprites/Echo_Shot_Icon.png",60,100,15,80);
     echo->set_ProjData(new Echo_Shot(10,12,references.projectile_container,references.enemy_container,references.effects));
     echo->set_Animation("resources/PlayerSprites/Echo Blaster.png",128,128,17,17,8);
     echo->set_SoundEffect("resources/audio/power shot.wav");
     this->add_skill(echo,8);
 
-    specialProjectile_Shot * vamp = new specialProjectile_Shot("resources/PlayerSprites/Vampire_Shot_Icon.png",10,60,0,80);
+    specialProjectile_Shot * vamp = new specialProjectile_Shot("resources/PlayerSprites/Vampire_Shot_Icon.png",10,60,15,80);
     vamp->set_ProjData(new Vampire_Shot(&references.player_ship->Data,references.effects,7,10));
     vamp->set_Animation("resources/PlayerSprites/Vampire_Shot_Sigil.png",64,64,7,10,5);
     vamp->set_SoundEffect("resources/audio/power shot.wav");
     this->add_skill(vamp,9);
 
-    specialProjectile_Shot * sword = new specialProjectile_Shot("resources/PlayerSprites/Sword_Wave_Icon.png",50,0,0,80);
+    specialProjectile_Shot * sword = new specialProjectile_Shot("resources/PlayerSprites/Sword_Wave_Icon.png",50,0,25,80);
     sword->set_ProjData(new Sword_Wave(6,12,6,references.projectile_container,references.effects));
     sword->set_Animation("resources/PlayerSprites/Sword_Wave_Anim.png",160,160,7,12,4);
     sword->set_SoundEffect("resources/audio/slimeball.wav");
@@ -118,7 +118,7 @@ Skill_Container::~Skill_Container()
 void AltFire_Container::Init(Skill_Container* skill_container,References references)
 {
     //Full Auto
-    Change_altFire * fullAuto = new Change_altFire(LoadTexture("resources/PlayerSprites/Full_Auto_Icon.png"),0,40);
+    Change_altFire * fullAuto = new Change_altFire(LoadTexture("resources/PlayerSprites/Full_Auto_Icon.png"),30,40);
     Deviating_Alternate_Shooting *fullAuto_altShot = new Deviating_Alternate_Shooting();
     altFire_sound.push_back(LoadSound("resources/audio/vulcan.wav"));
     fullAuto_altShot->Init(60,0.1,altFire_sound.back());
@@ -137,7 +137,7 @@ void AltFire_Container::Init(Skill_Container* skill_container,References referen
     skill_container->add_skill(fullAuto,11);
 
     //Chaser Shot
-    Change_altFire * chaserShot = new Change_altFire(LoadTexture("resources/PlayerSprites/Chaser_Shot_Icon.png"),0,50);
+    Change_altFire * chaserShot = new Change_altFire(LoadTexture("resources/PlayerSprites/Chaser_Shot_Icon.png"),25,50);
     altFire_sound.push_back(LoadSound("resources/audio/Chaser_Shot.wav"));
     chaserShot->set_altShot(40,0.50,altFire_sound.back());
     altFire_bullets.push_back(new Chaser_Shot(1,10,100,references.enemy_container,references.effects));
@@ -151,9 +151,9 @@ void AltFire_Container::Init(Skill_Container* skill_container,References referen
     skill_container->add_skill(chaserShot,12);
 
     //SpreadShot
-    Change_altFire * spreadShot = new Change_altFire(LoadTexture("resources/PlayerSprites/SpreadShot_Icon.png"),0,50);
+    Change_altFire * spreadShot = new Change_altFire(LoadTexture("resources/PlayerSprites/SpreadShot_Icon.png"),30,50);
     spreadShot->set_altShot(20,0.25,altFire_sound.back());
-    altFire_bullets.push_back(new Player_ProjectileData(LoadTexture("resources/PlayerSprites/Spread_Shot_Projectile.png"),2,10,Vector2{32,16},altFire_sound.back()));
+    altFire_bullets.push_back(new Player_ProjectileData(LoadTexture("resources/PlayerSprites/Spread_Shot_Projectile.png"),1,10,Vector2{32,16},altFire_sound.back()));
     spreadShot->alt_shot->add_bullet(altFire_bullets.back(),0,20,70);
     spreadShot->alt_shot->add_bullet(altFire_bullets.back(),0,20,-70);
     spreadShot->alt_shot->add_bullet(altFire_bullets.back(),20,10,70);

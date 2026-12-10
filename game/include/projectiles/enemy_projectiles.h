@@ -1,5 +1,6 @@
 #include "projectiles/projectile.h"
 
+
 class basic_bullet : public projectile_data
 {
 private:
@@ -9,3 +10,5 @@ public:
     
     //void Update(projectile_instance_data * data);
 };
+
+

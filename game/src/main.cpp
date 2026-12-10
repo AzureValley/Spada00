@@ -54,12 +54,12 @@ void GameInit()
     MenuMusic = LoadMusicStream("resources/audio/MenuMusic.mp3");
     MenuMusic.looping = true;
 
-    PlayMusicStream(MenuMusic);
+    //PlayMusicStream(MenuMusic);
 
     GameplayMusic = LoadMusicStream("resources/audio/GameplayMusic.mp3");
     GameplayMusic.looping = true;
 
-    PlayMusicStream(GameplayMusic);
+    //PlayMusicStream(GameplayMusic);
 }
 
 void GameCleanup()

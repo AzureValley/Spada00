@@ -36,10 +36,17 @@ void projectile_data::Update(projectile_instance_data* data)
 {
     data->hitbox.x += this->speed*data->direction.x;
     data->hitbox.y -= this->speed*data->direction.y;
+    /*
     if ((data->hitbox.x + data->hitbox.width) < 0 || data->hitbox.x > (GetScreenWidth() + 200))
     {
         data->active = false;
     }
+    */
+    if (!CheckCollisionRecs(data->hitbox,(Rectangle){0,0,InitialWidth,InitialHeight}))
+    {
+        data->active = false;
+    }
+    
 }
 
 void projectile_data::On_Hit_Effect(projectile_instance_data* data,visualEffects_System * effects)

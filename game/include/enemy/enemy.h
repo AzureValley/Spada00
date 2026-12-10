@@ -48,6 +48,7 @@ public:
     virtual void Draw(enemy_instance_data data);
     virtual void Update(enemy_instance_data * data) = 0;
     virtual void Take_Damage(enemy_instance_data * data, int amount);
+    virtual void Reset();
 };
 //Holds the Instance of each individual enemy alongside their own health pool and hitbox
 class enemy_instance
